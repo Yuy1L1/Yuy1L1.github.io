@@ -75,13 +75,15 @@
 </div>
 
 <script>
-  const profilePhoto = document.getElementById('profile-photo');
-  const profileImages = ['profile.png', 'profile-2.png', 'profile-3.jpg'];
-  let profileIndex = 0;
+  window.profileImages = ['profile.png', 'profile-2.png', 'profile-3.jpg'];
+  window.profileIndex = 0;
 
-  profilePhoto.addEventListener('click', () => {
-    profileIndex = (profileIndex + 1) % profileImages.length;
-    profilePhoto.src = profileImages[profileIndex];
+  document.addEventListener('click', (event) => {
+    const profilePhoto = event.target.closest('#profile-photo');
+    if (!profilePhoto) return;
+
+    window.profileIndex = (window.profileIndex + 1) % window.profileImages.length;
+    profilePhoto.src = window.profileImages[window.profileIndex];
   });
 </script>
 
