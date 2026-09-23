@@ -62,13 +62,28 @@
     color: #666;
     font-size: 0.9em;
   }
+
+  .profile-photo {
+    cursor: pointer;
+  }
 </style>
 
 <!-- Your actual content -->
 # Yuyi Li
 <div style="float: right; margin: 10px; width: 150px;">
-  <img src="profile.png" alt="My photo" style="max-width: 100%;" />
+  <img id="profile-photo" class="profile-photo" src="profile.png" alt="My photo" style="max-width: 100%;" title="Click to see another photo" />
 </div>
+
+<script>
+  const profilePhoto = document.getElementById('profile-photo');
+  const profileImages = ['profile.png', 'profile-2.png', 'profile-3.jpg'];
+  let profileIndex = 0;
+
+  profilePhoto.addEventListener('click', () => {
+    profileIndex = (profileIndex + 1) % profileImages.length;
+    profilePhoto.src = profileImages[profileIndex];
+  });
+</script>
 
 CS PhD Student
 
@@ -94,32 +109,37 @@ Before joining the PhD program, I worked with Prof. Jason Lowe-Power on computer
 which sparked my interest in OS-level performance. I did my undergrad at Davis as well (yes, I never left). 
 I majored in Computer Science with a Math minor, mostly because I liked proving things wrong using counterexamples. 
 
-My research interests include memory systems, distributed systems, and Multi-GPU communication.
+My research interests include ML Systems, Networked Systems, and Memory Systems.
 
-In summer 2026, I am a Research Intern at [Microsoft Research](https://www.microsoft.com/en-us/research/group/systems-research-group-redmond/), Redmond. I am working with [Dr. Dan R. K. Ports](https://drkp.net/) and 
-Dr. Jacob Nelson on making datacenter network systems energy-efficient.
+In summer 2026, I was a Research Intern at [Microsoft Research](https://www.microsoft.com/en-us/research/group/systems-research-group-redmond/), Redmond. I worked with [Dr. Dan R. K. Ports](https://drkp.net/) and 
+Dr. Jacob Nelson on scale-out network in PD Disaggregated LLM Serving systems.
 
 # Current Projects
 
-**LLM for GPU Communications**
+**Optical Networking for Disaggregated LLM Serving**
 
-   Building a benchmark suite to evaluate LLM-generated multi-GPU communication code across diverse hardware (Nvidia H100, GB200, AMD MI325x) and communication stacks (NCCL, MSCCL++, RDMA, NVLink).
-   Read our [blogs](https://uccl-project.github.io/posts/commbench/) here!
+  We want to explore whether constrained optical switching can replace existing switching in cross-node PD disaggregated LLM serving system without significant performance degradation. 
 
 **Agentic Memory Manager for Tiered Memory systems**  
 
-   Exploring whether agents can digest memory-access traces, predict future accesses, and guide paging decisions in DRAM+CXL tiered-memory systems.
+  We want to answer if an agent can use memory-access traces to predict future accesses and make better paging decisions in DRAM+CXL tiered-memory systems.
 
 
 # Past Projects
 
+**LLM for GPU Communications**
+
+  We benchmarked and verified that LLM-generated GPU communication code needs systematic evaluation across hardware and communication stacks before it can be trusted. 
+  
+  [Blog](https://uccl-project.github.io/posts/commbench/) [Paper](https://arxiv.org/pdf/2608.04450) [Code](https://github.com/uccl-project/CommBench/tree/main)
+
 **FairMem (QoS-Aware Tiered Memory)**
 
-  Optimizing DRAM–NVM allocation fairness in multi-tenant systems through dynamic page migration and latency analysis.
+  We improved allocation fairness of two-tiered memory system in a multi-tenant settings.
 
 **gem5 simulator GPU Library**
 
-  Created a modular GPU frontend library for gem5, enabling high-fidelity and reproducible simulation of GPU workloads.
+  We created a modular GPU frontend library for gem5, enabling high-fidelity and reproducible simulation of GPU workloads.
 
 # Teaching
 - ECS 122A: Undergraduate Algorithm Design. Teaching Assistant. Winter 2026
@@ -128,11 +148,12 @@ Dr. Jacob Nelson on making datacenter network systems energy-efficient.
 
 
 # Service
-- Artifact Evaluation Committee: SOSP 2026, [EuroSys](https://sysartifacts.github.io/eurosys2026/organizers) 2026, [SIGCOMM](https://conferences.sigcomm.org/sigcomm/2025/cf-artifacts/#:~:text=Organizers) 2025
-- Program Committee: [AgentSkills](https://www.agentskills-workshop.org/), [AISec](https://aisec.cc/)
-- Shadow PC: [Sigmetrics](https://www.sigmetrics.org/sigmetrics2026/shadowpc.html) 2026
+- Artifact Evaluation Committee: [SOSP '26](https://sysartifacts.github.io/sosp2026/committee), [EuroSys '26](https://sysartifacts.github.io/eurosys2026/organizers), [Sigcomm '25](https://conferences.sigcomm.org/sigcomm/2025/cf-artifacts/#:~:text=Organizers)
+- Program Committee: [AgentSkills '26](https://www.agentskills-workshop.org/), [AISec '26, '25](https://aisec.cc/)
+- Shadow PC: [Sigmetrics '26](https://www.sigmetrics.org/sigmetrics2026/shadowpc.html)
 
 # Awards
+- ACM Sigcomm Student Travel Grant 2026
 - ASPLOS Student Travel Grant 2026
 - OSDI Student Travel Grant 2025
 
